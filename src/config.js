@@ -13,7 +13,7 @@ export const COYOTE = 0.08, BUFFER = 0.12;
 export const BODY = { w: 60, h: 122 };
 export const SLIDE = { w: 92, h: 62 };
 
-export const SPEED0 = 520, SPEED_MAX = 860, SPEED_UP = 2.6; // px/s, 1秒ごとの加速
+export const SPEED0 = 580, SPEED_MAX = 940, SPEED_UP = 2.8; // px/s, 1秒ごとの加速
 export const HP_MAX = 100, HP_DRAIN = 2.0, HP_DRAIN_UP = 0.012;
 export const HIT_DMG = 18, POTION = 25;
 export const FEVER_MAX = 100, FEVER_TIME = 7, GIANT_TIME = 5, MAGNET_TIME = 8;

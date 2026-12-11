@@ -8,14 +8,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Kaisei+Decol:wght@700&display=swap" media="print" onload="this.media='all'">
 <style>html{background:#0b1236}</style>
+<link rel="preload" as="image" href="assets/images/sword.webp?v=1796997535399" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="loader">
   <svg class="circle" viewBox="-110 -110 220 220" aria-hidden="true">
-    <g class="spin"><circle r="102"/><circle r="97" class="thin"/><circle r="88" class="runes"/><circle r="78"/><path class="fill" d="M0-109l5 7-5 7-5-7zM0 95l5 7-5 7-5-7zM-109 0l7-5 7 5-7 5zM95 0l7-5 7 5-7 5z"/></g>
-    <g class="spin back"><path d="M0-70L60.6 35H-60.6zM0 70L60.6-35H-60.6z"/><circle r="70"/><circle r="36" class="thin"/></g>
-    <g class="sword"><path class="blade" d="M0-58L9-44V20H-9V-44z"/><path class="edge" d="M0-58L9-44V20H0z"/><path class="guard" d="M-24 18Q0 27 24 18L21 28Q0 33-21 28z"/><path class="grip" d="M-4 30H4V50H-4z"/><path class="guard" d="M0 48l7 7-7 7-7-7z"/></g>
+    <!-- ゲームの魔法陣(art.js の magicCircle)と同じ絵 -->
+    <g transform="scale(.57)"><g class="spin"><circle r="178" stroke-width="3"/><circle r="170" stroke-width="1.2"/><circle r="138" stroke-width="2"/><path stroke-width="2" d="M0 -162L0 -146M0 -162L-6 -166L0 -154M0 -161.8L6 -156.8L0 -153.8M41.9 -156.5L37.8 -141M41.1 -153.5L45.6 -147.1M39.4 -147L46.2 -149.3M81 -140.3L73 -126.4M77.6 -134.4L80.3 -127.1L73.6 -127.5M80.3 -139L87.5 -139.5M114.6 -114.6L103.2 -103.2M113.5 -113.5L120.5 -112L107.8 -107.8M114.3 -114.3L121.4 -112.9M140.3 -81L126.4 -73M138.5 -80L137.2 -72.3L131.6 -76M134.1 -77.4L134.6 -84.6L127.2 -73.4M156.5 -41.9L141 -37.8M156.3 -41.9L153 -34.8L148.5 -39.8M154.9 -41.5L151.6 -34.4L147.1 -39.4M162 0L146 0M152 0L156 6M158.9 0L153.9 -6M156.5 41.9L141 37.8M152 40.7L157.4 36M150.1 40.2L143.7 44.7M140.3 81L126.4 73M131.9 76.1L138.3 72.9M131.8 76.1L124.5 78.8M114.6 114.6L103.2 103.2M112.2 112.2L112.9 104.4M111.3 111.3L103.6 112L105.7 105.7M81 140.3L73 126.4M77.3 133.9L74.1 140.3L73.3 126.9M76.7 132.9L79.4 125.6M41.9 156.5L37.8 141M39.4 147.2L43.9 140.8M41.9 156.2L34.8 152.9L39.8 148.5M0 162L0 146M0 154.7L-6 149.7M0 158.3L6 162.3M-41.9 156.5L-37.8 141M-39.8 148.4L-32.7 145.1M-41.5 155L-34.4 151.7M-81 140.3L-73 126.4M-77.5 134.2L-84.7 134.7M-79.5 137.7L-76.3 144.1L-75.5 130.8M-114.6 114.6L-103.2 103.2M-114.5 114.5L-113.1 121.6M-114.1 114.1L-121.1 112.6L-108.4 108.4M-140.3 81L-126.4 73M-132.3 76.4L-132.7 83.6L-125.3 72.4M-135.3 78.1L-128 80.8M-156.5 41.9L-141 37.8M-151.8 40.7L-154.2 47.5L-144.1 38.6M-152.2 40.8L-149 33.7L-144.5 38.7M-162 0L-146 0M-154.9 0L-149.9 6L-146.9 0M-157.9 0L-152.9 -6L-149.9 0M-156.5 -41.9L-141 -37.8M-149.7 -40.1L-146.4 -33L-141.9 -38M-149.2 -40L-145.9 -32.9M-140.3 -81L-126.4 -73M-139.6 -80.6L-132.2 -83.3M-138.7 -80.1L-137.4 -72.4M-114.6 -114.6L-103.2 -103.2M-107.8 -107.8L-106.4 -114.9L-102.1 -102.1M-113.9 -113.9L-120.9 -112.4L-108.2 -108.2M-81 -140.3L-73 -126.4M-78.6 -136.1L-85.8 -136.6L-74.6 -129.2M-76.4 -132.4L-73.2 -138.9M-41.9 -156.5L-37.8 -141M-41.5 -154.8L-36.7 -160.2M-41.3 -154L-48.1 -156.3"/><g class="fill"><path transform="rotate(0)" d="M0-190L7-176L0-162L-7-176z"/><path transform="rotate(90)" d="M0-190L7-176L0-162L-7-176z"/><path transform="rotate(180)" d="M0-190L7-176L0-162L-7-176z"/><path transform="rotate(270)" d="M0-190L7-176L0-162L-7-176z"/></g></g>
+    <g class="spin back"><circle r="116" stroke-width="2.5"/><circle r="60" stroke-width="1.5"/><path stroke-width="2" d="M0 -116L100.5 58L-100.5 58zM0 116L-100.5 -58L100.5 -58z"/><g class="fill"><circle cx="0" cy="-116" r="7"/><circle cx="100.5" cy="-58" r="7"/><circle cx="100.5" cy="58" r="7"/><circle cx="0" cy="116" r="7"/><circle cx="-100.5" cy="58" r="7"/><circle cx="-100.5" cy="-58" r="7"/></g></g></g>
+    <g class="sword">
+      <defs>
+        <radialGradient id="sGlow"><stop stop-color="#9fe9ff" stop-opacity=".7"/><stop offset=".45" stop-color="#4ab4ff" stop-opacity=".3"/><stop offset="1" stop-color="#4ab4ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sShine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <clipPath id="sClip"><path d="M112 4L145 100L150 490L164 572L140 600H84L61 572L75 490L79 100z"/></clipPath>
+      </defs>
+      <g transform="translate(-28.7 -115) scale(.256)">
+        <ellipse class="aura" cx="112" cy="330" rx="240" ry="390" fill="url(#sGlow)"/>
+        <image href="assets/images/sword.webp?v=1796997535399" width="224" height="900"/>
+        <g clip-path="url(#sClip)"><path class="shine" d="M40 660L184 560V740L40 840z" fill="url(#sShine)"/></g>
+        <circle class="gem" cx="112" cy="627" r="46" fill="url(#sGlow)"/>
+        <path class="twinkle" d="M0-62Q3-3 62 0Q3 3 0 62Q-3 3-62 0Q-3-3 0-62z" fill="#fff"/>
+      </g>
+    </g>
   </svg>
   <p class="now">ロード中<span class="dots"><b>.</b><b>.</b><b>.</b></span></p>
   <div class="gauge" role="progressbar" aria-label="読み込み中"><i></i></div>
@@ -25,19 +40,19 @@
 <canvas id="game" width="1280" height="720"></canvas>
 <section id="title" class="screen">
   <h1 id="logo"><span>蒼剣</span><span>ダッシュ</span></h1>
-  <button id="btnStart" class="go">冒険をはじめる</button>
+  <button id="btnStart" class="go"><i></i><span>冒険をはじめる</span></button>
   <p class="how"><b>ジャンプ</b> Space・↑・画面左（空中でもう1回）　<b>スライド</b> ↓長押し・画面右</p>
   <p class="how">ベスト <span id="best">0</span></p>
 </section>
 <section id="pause" class="screen dim" hidden>
-  <h2>ひとやすみ</h2><button id="btnResume" class="go">つづける</button><button id="btnTitle2" class="sub">タイトルへ</button>
+  <h2>ひとやすみ</h2><button id="btnResume" class="go"><i></i><span>つづける</span></button><button id="btnTitle2" class="sub">タイトルへ</button>
 </section>
 <section id="over" class="screen dim" hidden>
   <div class="card">
     <p id="rNew" class="new" hidden>ベスト更新!</p><h2 id="rTitle">冒険の記録</h2><p id="rScore" class="score">0</p>
     <p id="rBonus" class="bonus" hidden></p>
     <p class="row"><span>距離 <b id="rDist"></b></span><span>コイン <b id="rJelly"></b></span></p>
-    <button id="btnRetry" class="go">もう一度挑む</button><button id="btnTitle" class="sub">タイトルへ</button>
+    <button id="btnRetry" class="go"><i></i><span>もう一度挑む</span></button><button id="btnTitle" class="sub">タイトルへ</button>
   </div>
 </section>
 <div class="tools"><button id="btnMute" aria-label="音 オン/オフ"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="15" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button><button id="btnPause" aria-label="ポーズ" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>

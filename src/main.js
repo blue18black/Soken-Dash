@@ -2,6 +2,7 @@ import { createSim, step, bot } from './sim.js';
 import { loadAssets } from './assets.js';
 import { createLoader } from './loader.js';
 import { Renderer } from './render.js';
+import { magicCircle } from './art.js';
 import * as audio from './audio.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,7 +14,7 @@ await Promise.race([Promise.all([font('Cinzel', '0'), font('Kaisei Decol', '冒�
 loader.set(1); await loader.finished;
 
 const R = new Renderer($('game'), assets);
-if (assets.images.logo) { const im = assets.images.logo; im.alt = '蒼剣ダッシュ'; im.className = 'logoimg'; $('logo').replaceChildren(im); $('logo').className = 'img'; }
+if (assets.images.logo) { const im = assets.images.logo; im.alt = '蒼剣ダッシュ'; im.className = 'logoimg'; const { outer, inner } = magicCircle(); outer.className = 'mc'; inner.className = 'mc in'; const fx = ['flash', 'arc', 'arc two', 'star'].map((c) => Object.assign(document.createElement('i'), { className: 'fx ' + c })); $('logo').replaceChildren(outer, inner, im, ...fx); $('logo').className = 'img'; }
 let mode = 'title', s = createSim(7, true), mem = {}, jump = false, last = performance.now();
 const held = { slide: false };
 let best = 0;
