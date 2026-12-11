@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>蒼剣ダッシュ</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Kaisei+Decol:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<section id="title" class="screen">
+  <h1 id="logo"><span>蒼剣</span><span>ダッシュ</span></h1>
+  <button id="btnStart" class="go">冒険をはじめる</button>
+  <p class="how"><b>ジャンプ</b> Space・↑・画面左（空中でもう1回）　<b>スライド</b> ↓長押し・画面右</p>
+  <p class="how">ベスト <span id="best">0</span></p>
+</section>
+<section id="pause" class="screen dim" hidden>
+  <h2>ひとやすみ</h2><button id="btnResume" class="go">つづける</button><button id="btnTitle2" class="sub">タイトルへ</button>
+</section>
+<section id="over" class="screen dim" hidden>
+  <div class="card">
+    <p id="rNew" class="new" hidden>ベスト更新!</p><h2 id="rTitle">冒険の記録</h2><p id="rScore" class="score">0</p>
+    <p id="rBonus" class="bonus" hidden></p>
+    <p class="row"><span>距離 <b id="rDist"></b></span><span>コイン <b id="rJelly"></b></span></p>
+    <button id="btnRetry" class="go">もう一度挑む</button><button id="btnTitle" class="sub">タイトルへ</button>
+  </div>
+</section>
+<div class="tools"><button id="btnMute" aria-label="音 オン/オフ"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="15" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button><button id="btnPause" aria-label="ポーズ" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<p id="rotate">横向きにしてください</p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材スタジオ</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.6 "Yu Gothic UI","Hiragino Sans",system-ui,sans-serif;background:#f7f2ec;color:#33231a;display:grid;grid-template-columns:230px minmax(0,1fr) 300px;height:100vh}
+aside,main{overflow:auto;padding:16px}
+#slots{background:#fff;border-right:1px solid #e5dbcf}#opts{background:#fff;border-left:1px solid #e5dbcf}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:13px;margin:18px 0 6px;color:#8a6a52}
+a{color:#b3264f}
+.slot{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;text-align:left;padding:3px 6px;border-radius:6px;cursor:pointer;color:inherit}
+.slot:hover{background:#f7f2ec}.slot[aria-pressed=true]{background:#fde3ea}
+.slot i{width:9px;height:9px;border-radius:50%;background:#d9cdc0;flex:none}.slot.done i{background:#2f9e5b}
+.slot code{margin-left:auto;font-size:11px;color:#8a6a52}
+#drop{border:2px dashed #cbb8a5;border-radius:12px;padding:22px;text-align:center;background:#fff;cursor:pointer}
+#drop.over{border-color:#e23a66;background:#fff0f4}#drop b{font-size:16px}
+#view{width:100%;border-radius:12px;display:block;margin-top:14px;background:#ddd}
+#strip{width:100%;height:60px;display:block;border-radius:8px;margin-top:8px;background:#e9e0d6;cursor:ew-resize;touch-action:none}
+#msg{min-height:1.6em;margin:8px 0;white-space:pre-line}#msg.err{color:#b00020}
+label{display:block;margin:10px 0}label>span{display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:#e23a66}select,input[type=number]{font:inherit;padding:4px;width:100%}
+.chk{display:flex;gap:8px;align-items:flex-start}.chk input{margin-top:5px}
+button.main{width:100%;padding:12px;border:0;border-radius:10px;background:#c92a56;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+button.main:disabled{opacity:.4;cursor:default}
+button.line{width:100%;padding:8px;border:1px solid #cbb8a5;border-radius:8px;background:#fff;font:inherit;cursor:pointer;margin-top:8px}
+small{color:#8a6a52;display:block}
+</style>
+</head>
+<body>
+<aside id="slots"><h1>素材スタジオ</h1><a href="../index.html" target="_blank">ゲームを開く</a><div id="list"></div></aside>
+<main>
+  <div id="drop" tabindex="0" role="button"><b>動画・画像をここにドロップ</b><br>クリックして選ぶこともできます。ファイル名を run.mp4 のように素材名にすると、行き先が自動で決まります。
+    <input id="file" type="file" accept="video/*,image/*" multiple hidden></div>
+  <p id="msg" role="status"></p>
+  <canvas id="view" width="960" height="540"></canvas>
+  <canvas id="strip" width="960" height="60"></canvas>
+</main>
+<aside id="opts">
+  <label>登録先<select id="slot"></select></label>
+  <div id="vopts" hidden>
+    <label><span>はじまり <b id="aV"></b></span><input id="a" type="range" min="0" value="0"></label>
+    <label><span>おわり <b id="bV"></b></span><input id="b" type="range" min="0" value="0"></label>
+    <button class="line" id="auto">範囲を自動で探す</button>
+    <label><span>枚数の上限 <b id="maxV"></b></span><input id="max" type="range" min="4" max="24" value="16"></label>
+    <label><span>再生の速さ（1周の秒数） <b id="durV"></b></span><input id="dur" type="range" min="0.2" max="2" step="0.02"></label>
+    <label><span>大きさ <b id="sizeV"></b></span><input id="size" type="range" min="0.5" max="2" step="0.01" value="1"></label>
+    <label class="chk"><input id="ax" type="checkbox" checked><span style="display:block">横ブレを止める<small>キャラが左右に流れる動画を中央に固定</small></span></label>
+    <label class="chk"><input id="ay" type="checkbox"><span style="display:block">縦の動きを止める<small>動画内で跳ねてしまった分を打ち消す（ジャンプの高さはゲーム側で付くため）</small></span></label>
+  </div>
+  <div id="iopts" hidden>
+    <label class="chk"><input id="trim" type="checkbox"><span>まわりの余白を切る</span></label>
+    <label class="chk"><input id="seam" type="checkbox"><span>横につながる画像にする</span></label>
+    <label><span>つなぎ目の幅 <b id="ovV"></b></span><input id="ov" type="range" min="4" max="30" value="12"></label>
+  </div>
+  <label class="chk"><input id="keyOn" type="checkbox"><span>背景色を抜く</span></label>
+  <div id="kopts">
+    <label>背景色 <input id="key" type="color" value="#00b140"></label>
+    <label><span>抜く強さ <b id="hiV"></b></span><input id="hi" type="range" min="0.25" max="0.95" step="0.01" value="0.55"></label>
+    <label><span>フチ削り <b id="shrinkV"></b></span><input id="shrink" type="range" min="0" max="0.8" step="0.05" value="0.25"></label>
+    <label class="chk"><input id="main" type="checkbox" checked><span>はなれたゴミを消す（土煙・火花など）</span></label>
+    <label class="chk"><input id="smoke" type="checkbox"><span>足元の土煙を消す</span></label>
+    <label><span>消すゴミの大きさ <b id="dustV"></b></span><input id="dust" type="range" min="1" max="60" value="6"></label>
+  </div>
+  <button class="main" id="save" disabled>ゲームに登録</button>
+  <button class="line" id="remove" hidden>仮素材にもどす</button>
+</aside>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
