@@ -6,6 +6,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0e22;touch-action:n
   font-family:"Cinzel","Kaisei Decol","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;color:#3a2614}
 body{display:grid;place-items:center}
 [hidden]{display:none!important}
+/* 読み込み中: 暗い画面を見せず、青空 → 草原とロゴ → ゲーム の順に出す */
+html:has(body.loading),body.loading{background:linear-gradient(#4a9be4,#a9d8f5 52%,#dcefd0 70%,#8fbf5a)}
+.loading canvas{opacity:0}.loading.scene canvas{opacity:1;transition:opacity .35s}
+.loading .go,.loading .how,.loading .tools,.loading #logo:not(.img){visibility:hidden}
+#load{display:none}
+.loading #load{display:block;position:absolute;bottom:20vh;width:min(340px,60vw);height:14px;padding:3px;background:#0a0c1c;border-radius:9px;box-shadow:0 0 0 2px #e9c25a}
+#load i{display:block;height:100%;width:calc(var(--k,0)*100%);border-radius:6px;background:linear-gradient(#d5f6ff,#3aa8ff 45%,#1a3fb8);transition:width .2s}
 canvas{display:block}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center;pointer-events:none}
 .screen button{pointer-events:auto}

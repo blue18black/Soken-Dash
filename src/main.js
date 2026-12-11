@@ -4,14 +4,21 @@ import { Renderer } from './render.js';
 import * as audio from './audio.js';
 
 const $ = (id) => document.getElementById(id);
-const assets = await loadAssets();
-const R = new Renderer($('game'), assets);
+let R;
+await loadAssets({
+  onScene(a) {                                  // 草原とロゴが届いた: ひとまず見せる
+    R = new Renderer($('game'), a); R.still();
+    const im = a.images.logo;
+    if (im) { im.alt = '蒼剣ダッシュ'; im.className = 'logoimg'; $('logo').replaceChildren(im); $('logo').className = 'img'; }
+    document.body.classList.add('scene');
+  },
+  onProgress(k) { $('load').style.setProperty('--k', k); },
+});
 let mode = 'title', s = createSim(7, true), mem = {}, jump = false, last = performance.now();
 const held = { slide: false };
 let best = 0;
 try { best = +(localStorage.getItem('soken-best') || 0); } catch { /* 保存不可の環境 */ }
 
-if (assets.images.logo) { const im = assets.images.logo; im.alt = '蒼剣ダッシュ'; im.className = 'logoimg'; $('logo').replaceChildren(im); $('logo').className = 'img'; }
 const ui = () => {
   $('title').hidden = mode !== 'title'; $('pause').hidden = mode !== 'pause'; $('over').hidden = mode !== 'over';
   $('btnPause').hidden = mode !== 'play'; $('best').textContent = best.toLocaleString();
@@ -83,5 +90,5 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
-R.reset(); ui(); requestAnimationFrame(frame);
+R.reset(); ui(); document.body.classList.remove('loading', 'scene'); requestAnimationFrame(frame);
 window.__game = { get s() { return s; }, get mode() { return mode; }, start };

@@ -9,10 +9,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Kaisei+Decol:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="loading">
 <canvas id="game" width="1280" height="720"></canvas>
 <section id="title" class="screen">
   <h1 id="logo"><span>蒼剣</span><span>ダッシュ</span></h1>
+  <div id="load" role="progressbar" aria-label="読み込み中"><i></i></div>
   <button id="btnStart" class="go">冒険をはじめる</button>
   <p class="how"><b>ジャンプ</b> Space・↑・画面左（空中でもう1回）　<b>スライド</b> ↓長押し・画面右</p>
   <p class="how">ベスト <span id="best">0</span></p>
