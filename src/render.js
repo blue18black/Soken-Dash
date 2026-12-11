@@ -30,12 +30,6 @@ export class Renderer {
     this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px';
     this.cv.width = Math.min(1920, Math.round(w * d)); this.cv.height = Math.round(this.cv.width * H / W);
     this.k = this.cv.width / W;
-    if (this.waiting) this.still();
-  }
-  /** 読み込み中に見せる、背景だけの静止画 */
-  still() {
-    this.waiting = true; this.x.setTransform(this.k, 0, 0, this.k, 0, 0); this.x.imageSmoothingQuality = 'high';
-    this.background(0, 0); this.ground(0, { dist: 0, pits: [] });
   }
   img(n) { return this.A.images[n] || (this.cache[n] ??= art[n]?.()); }
   // 4枚とも本番素材があるステージでは、仮背景を作らない
@@ -186,7 +180,7 @@ export class Renderer {
   }
 
   draw(s, dt, mode) {
-    const x = this.x; this.time += dt; this.waiting = false;
+    const x = this.x; this.time += dt;
     this.sqV += (-this.sq * 320 - this.sqV * 15) * dt; this.sq = Math.max(-0.3, Math.min(0.3, this.sq + this.sqV * dt));
     this.shake = Math.max(0, this.shake - dt * 42); this.flash = Math.max(0, this.flash - dt * 2);
     const st = stageOf(s);

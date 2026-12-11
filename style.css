@@ -6,13 +6,27 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0e22;touch-action:n
   font-family:"Cinzel","Kaisei Decol","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;color:#3a2614}
 body{display:grid;place-items:center}
 [hidden]{display:none!important}
-/* 読み込み中: 暗い画面を見せず、青空 → 草原とロゴ → ゲーム の順に出す */
-html:has(body.loading),body.loading{background:linear-gradient(#4a9be4,#a9d8f5 52%,#dcefd0 70%,#8fbf5a)}
-.loading canvas{opacity:0}.loading.scene canvas{opacity:1;transition:opacity .35s}
-.loading .go,.loading .how,.loading .tools,.loading #logo:not(.img){visibility:hidden}
-#load{display:none}
-.loading #load{display:block;position:absolute;bottom:20vh;width:min(340px,60vw);height:14px;padding:3px;background:#0a0c1c;border-radius:9px;box-shadow:0 0 0 2px #e9c25a}
-#load i{display:block;height:100%;width:calc(var(--k,0)*100%);border-radius:6px;background:linear-gradient(#d5f6ff,#3aa8ff 45%,#1a3fb8);transition:width .2s}
+/* ロード画面 */
+#loader{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vmin,14px);padding:0 24px;text-align:center;color:#f3ead0;
+  background:radial-gradient(circle at 50% 40%,#2d55b4,#14235e 42%,#080d28);transition:opacity .8s}
+#loader.out{opacity:0;pointer-events:none}
+#loader p{margin:0}
+.circle{width:min(46vmin,360px);margin-bottom:1vmin;overflow:visible;fill:none;stroke:#a9e8ff;stroke-width:1.6;filter:drop-shadow(0 0 7px rgba(80,180,255,.9))}
+.circle .thin{stroke-width:.7}.circle .runes{stroke-width:9;stroke-dasharray:1.6 5 4 3 1.6 8;opacity:.75}.circle .fill{fill:#eafcff;stroke:none}
+.spin{animation:spin 16s linear infinite}.spin.back{animation:spin 11s linear infinite reverse;opacity:.75}
+@keyframes spin{to{transform:rotate(1turn)}}
+.sword{stroke:none;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.blade{fill:#e9fbff}.edge{fill:#8fdcff}.guard{fill:#f0cd72}.grip{fill:#5a3a20}
+#loader .now{font-size:clamp(16px,3vmin,26px);letter-spacing:.18em;text-shadow:0 0 12px rgba(120,210,255,.8)}
+.dots b{animation:dot 1.2s infinite}.dots b:nth-child(2){animation-delay:.2s}.dots b:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,20%{opacity:.15}50%,100%{opacity:1}}
+.gauge{position:relative;width:min(420px,76vw);height:20px;background:var(--gold);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.gauge::before{content:"";position:absolute;inset:3px 5px;background:#0a0c1c;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.gauge i{position:absolute;inset:3px 5px;background:linear-gradient(#d5f6ff,#3aa8ff 45%,#1a3fb8);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);transform:scaleX(var(--k,0));transform-origin:0 50%}
+#loadPct{color:#ffe28a;font-size:clamp(14px,2.4vmin,20px)}
+#loadTip{margin-top:1vmin!important;font-size:clamp(12px,2.1vmin,17px);color:#bcd6ff}
+@media (prefers-reduced-motion:reduce){.spin,.spin.back,.sword{animation:none}}
 canvas{display:block}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center;pointer-events:none}
 .screen button{pointer-events:auto}

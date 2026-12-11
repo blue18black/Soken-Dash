@@ -1,19 +1,19 @@
 import { createSim, step, bot } from './sim.js';
 import { loadAssets } from './assets.js';
+import { createLoader } from './loader.js';
 import { Renderer } from './render.js';
 import * as audio from './audio.js';
 
 const $ = (id) => document.getElementById(id);
-let R;
-await loadAssets({
-  onScene(a) {                                  // 草原とロゴが届いた: ひとまず見せる
-    R = new Renderer($('game'), a); R.still();
-    const im = a.images.logo;
-    if (im) { im.alt = '蒼剣ダッシュ'; im.className = 'logoimg'; $('logo').replaceChildren(im); $('logo').className = 'img'; }
-    document.body.classList.add('scene');
-  },
-  onProgress(k) { $('load').style.setProperty('--k', k); },
-});
+const loader = createLoader();
+const assets = await loadAssets((k) => loader.set(k * 0.95));
+// 文字の書体が届くまで待つ (届かなくても 3 秒で進む)
+const font = (f, s) => document.fonts.load(`700 20px "${f}"`, s);
+await Promise.race([Promise.all([font('Cinzel', '0'), font('Kaisei Decol', '冒険をはじめる')]), new Promise((ok) => setTimeout(ok, 3000))]).catch(() => {});
+loader.set(1); await loader.finished;
+
+const R = new Renderer($('game'), assets);
+if (assets.images.logo) { const im = assets.images.logo; im.alt = '蒼剣ダッシュ'; im.className = 'logoimg'; $('logo').replaceChildren(im); $('logo').className = 'img'; }
 let mode = 'title', s = createSim(7, true), mem = {}, jump = false, last = performance.now();
 const held = { slide: false };
 let best = 0;
@@ -90,5 +90,5 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
-R.reset(); ui(); document.body.classList.remove('loading', 'scene'); requestAnimationFrame(frame);
+R.reset(); ui(); requestAnimationFrame(frame); requestAnimationFrame(() => loader.hide());
 window.__game = { get s() { return s; }, get mode() { return mode; }, start };
