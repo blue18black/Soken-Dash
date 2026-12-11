@@ -32,7 +32,7 @@ function start() {
 }
 function title() { mode = 'title'; s = createSim(7, true); mem = {}; R.reset(); audio.stopBgm(); ui(); }
 function pause(on) {
-  if (on && mode === 'play') { mode = 'pause'; audio.stopBgm(); }
+  if (on && mode === 'play') { mode = 'pause'; audio.stopBgm(); const b = R.banner; R.banner = null; R.draw(s, 0, mode); R.banner = b; }   // ステージ名が操作方法と重ならないよう消して描く
   else if (!on && mode === 'pause') { mode = 'play'; last = performance.now(); bgm(); document.activeElement?.blur(); }
   ui();
 }

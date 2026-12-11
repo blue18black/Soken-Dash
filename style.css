@@ -72,6 +72,14 @@ button:focus-visible{outline:2px solid #fff}.go:focus-visible{outline:0}
 .sub:hover{filter:brightness(1.35)}.card .sub{color:#6b4a1f}.sub:focus-visible{outline-color:currentColor;outline-offset:-2px}
 .how{margin:0;font-size:clamp(11px,calc(var(--u)*2.2),17px);color:#f3ead0;background:linear-gradient(90deg,transparent,rgba(8,12,36,.86) 12%,rgba(8,12,36,.86) 88%,transparent);padding:.5em 3em}
 .how b{color:#ffd978}
+/* ポーズ画面の操作方法。マウスのある機種とタッチの機種で出し分ける */
+.keys{position:relative;isolation:isolate;clip-path:var(--cut);background:var(--gold);padding:max(10px,calc(var(--u)*3)) max(22px,calc(var(--u)*6));color:#f3ead0;font-size:max(12px,calc(var(--u)*2.7))}
+.keys::before{content:"";position:absolute;inset:3px;z-index:-1;clip-path:var(--cut);background:radial-gradient(ellipse at 50% 0,#1c357c,#0c1436 75%)}
+.keys dl{margin:0;display:grid;grid-template-columns:auto auto;gap:.5em 1.6em;align-items:center;text-align:left}
+.keys dt{color:#ffd978;text-align:right}.keys dd{margin:0;display:flex;align-items:center;gap:.4em;white-space:nowrap}
+.keys em{font-style:normal;font-size:.8em;color:#a9bbe6;margin:0 .3em}.keys b{color:#8fe3ff;margin:0 -.3em}
+kbd{font:inherit;font-size:.86em;min-width:1.9em;padding:.12em .55em .18em;text-align:center;color:#1c2a5e;background:linear-gradient(#fffdf2,#e6d4a0);border-radius:.35em;box-shadow:0 .16em 0 #8f6a26,0 .22em .3em rgba(0,0,10,.6)}
+.keys .tap{display:none}@media (hover:none) and (pointer:coarse){.keys .tap{display:grid}.keys .pc{display:none}}
 /* 羊皮紙 */
 .card{position:relative;isolation:isolate;background:var(--gold);clip-path:var(--cut);padding:clamp(18px,calc(var(--u)*4),40px) clamp(34px,7vw,90px);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,calc(var(--u)*1.5),14px)}
 .card::before{content:"";position:absolute;inset:4px;z-index:-1;clip-path:var(--cut);background:radial-gradient(ellipse at center,#fbf0cf 30%,#ecd6a0 75%,#cfae6c)}
