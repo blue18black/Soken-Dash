@@ -88,7 +88,7 @@ kbd{font:inherit;font-size:.86em;min-width:1.9em;padding:.12em .55em .18em;text-
 .row{display:flex;gap:2em;font-size:clamp(13px,calc(var(--u)*2.6),20px)}.row b{color:#1d3f9a}
 .new{background:linear-gradient(90deg,transparent,#b3232f 18%,#b3232f 82%,transparent);color:#fff0c4;padding:.3em 2.4em;letter-spacing:.1em}
 .bonus{color:#9a5b12;font-size:clamp(14px,calc(var(--u)*2.8),22px)}.clear #rTitle{color:#a5670d;font-size:clamp(28px,calc(var(--u)*6),52px)}
-.tools{position:fixed;bottom:12px;right:14px;display:flex;gap:10px;z-index:2}
+.tools{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right));display:flex;gap:10px;z-index:2}
 .tools button{position:relative;isolation:isolate;width:46px;height:46px;padding:0;border-radius:50%;background:var(--gold);color:#ffe9b0;box-shadow:0 0 0 2px var(--ink),0 3px 8px rgba(0,0,10,.5)}
 .tools button::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:50%;background:radial-gradient(circle at 50% 25%,#31509f,#111a42 75%)}
 .tools button:hover{filter:brightness(1.15)}.tools button:focus-visible{outline-offset:2px}

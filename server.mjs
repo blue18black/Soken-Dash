@@ -8,7 +8,7 @@ import { SPRITES, IMAGES } from './src/slots.js';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = +(process.env.PORT || 5173), MAN = path.join(ROOT, 'assets/manifest.json');
 const HOSTS = [`localhost:${PORT}`, `127.0.0.1:${PORT}`];
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/plain', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.jpg': 'image/jpeg', '.md': 'text/plain', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 const body = async (req) => {

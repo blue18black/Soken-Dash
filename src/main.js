@@ -4,6 +4,7 @@ import { createLoader } from './loader.js';
 import { Renderer } from './render.js';
 import { magicCircle } from './art.js';
 import * as audio from './audio.js';
+import { autoFullscreen, allowInstall } from './app.js';
 
 const $ = (id) => document.getElementById(id);
 const loader = createLoader();
@@ -92,4 +93,5 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 R.reset(); ui(); requestAnimationFrame(frame); requestAnimationFrame(() => loader.hide());
+autoFullscreen(() => mode === 'play'); allowInstall();
 window.__game = { get s() { return s; }, get mode() { return mode; }, start };
