@@ -2,7 +2,10 @@
 
 光る剣を持つ青い剣士が駆け抜ける、横スクロール・ランゲーム。インストール不要（Node.js だけ使用）。
 
-https://blue18black.github.io/Soken-Dash/
+- Cloudflare: https://soken-dash.pages.dev/
+- GitHub Pages: https://blue18black.github.io/Soken-Dash/
+
+中身は同じです。どちらも `main` に push すると自動で更新されます。ベスト記録は、開いたURLごとに別々に残ります。
 
 ```
 npm start      # ゲーム: http://localhost:5173/   素材スタジオ: http://localhost:5173/tools/studio.html
