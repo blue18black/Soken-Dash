@@ -1,5 +1,7 @@
 # 蒼剣ダッシュ
 
+<img src="assets/app/192.png" width="96" alt="蒼剣ダッシュ のアイコン">
+
 光る剣を持つ青い剣士が駆け抜ける、横スクロール・ランゲーム。インストール不要（Node.js だけ使用）。
 
 - Cloudflare: https://soken-dash.pages.dev/
